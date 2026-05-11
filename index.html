@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LumiMaint - Equipamentos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-badge">
+            <i class="fa-solid fa-wrench"></i>
+          </div>
+          <div>
+            <h2>LumiMaint</h2>
+            <p>Gestão de Manutenção Veicular</p>
+          </div>
+        </div>
+
+        <nav class="menu">
+          <a href="index.html" class="menu-item active">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="index.html" class="menu-item active">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+            <span>Equipamentos</span>
+          </a>
+
+          <a href="manutencao.html" class="menu-item">
+            <i class="fa-solid fa-clipboard-list"></i>
+            <span>Chamados</span>
+          </a>
+
+          <a href="#" class="menu-item">
+            <i class="fa-solid fa-file-lines"></i>
+            <span>Relatórios</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="footer-card">
+          <i class="fa-solid fa-user-gear"></i>
+          <div>
+            <strong>Milena Munoz Martins</strong>
+            <p>Março • 2026</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">
+            <i class="fa-solid fa-car"></i>
+            Sistema de oficina e ativos automotivos
+          </span>
+          <h1>Painel de Equipamentos da Oficina</h1>
+          <p>
+            Cadastre e acompanhe os equipamentos utilizados na manutenção de veículos,
+            como elevadores, scanners automotivos, compressores e alinhadores.
+          </p>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="logout-button" onclick="logout()">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            Sair
+          </button>
+        </div>
+      </header>
+
+      <section class="stats">
+        <div class="stat-card">
+          <div class="stat-icon lilac">
+            <i class="fa-solid fa-boxes-stacked"></i>
+          </div>
+          <div>
+            <span>Total cadastrado</span>
+            <strong id="totalEquipamentos">0</strong>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon green">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+          <div>
+            <span>Ativos</span>
+            <strong id="totalAtivos">0</strong>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon orange">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+          </div>
+          <div>
+            <span>Em manutenção</span>
+            <strong id="totalManutencao">0</strong>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon red">
+            <i class="fa-solid fa-circle-xmark"></i>
+          </div>
+          <div>
+            <span>Inativos</span>
+            <strong id="totalInativos">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="main-grid">
+        <div class="card form-card">
+          <div class="section-header">
+            <h3>
+              <i class="fa-solid fa-plus"></i>
+              Novo equipamento
+            </h3>
+            <p>Preencha os dados do equipamento automotivo para cadastro no sistema.</p>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="nome">
+                <i class="fa-solid fa-toolbox"></i>
+                Nome do equipamento
+              </label>
+              <input type="text" id="nome" placeholder="Ex: Elevador automotivo hidráulico">
+            </div>
+
+            <div class="field">
+              <label for="tipo">
+                <i class="fa-solid fa-layer-group"></i>
+                Tipo
+              </label>
+              <input type="text" id="tipo" placeholder="Ex: Elevação, Diagnóstico, Pneumática">
+            </div>
+
+            <div class="field">
+              <label for="patrimonio">
+                <i class="fa-solid fa-barcode"></i>
+                Patrimônio
+              </label>
+              <input type="text" id="patrimonio" placeholder="Ex: EQ-OFI-001">
+            </div>
+
+            <div class="field">
+              <label for="localizacao">
+                <i class="fa-solid fa-location-dot"></i>
+                Cidade / Unidade
+              </label>
+              <input type="text" id="localizacao" placeholder="Ex: Osasco - Oficina Central">
+            </div>
+
+            <div class="field field-full">
+              <label for="status">
+                <i class="fa-solid fa-signal"></i>
+                Status
+              </label>
+              <select id="status">
+                <option value="Ativo">Ativo</option>
+                <option value="Em manutenção">Em manutenção</option>
+                <option value="Inativo">Inativo</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="button" class="btn-primary" onclick="salvarEquipamento()">
+            <i class="fa-solid fa-floppy-disk"></i>
+            Salvar equipamento
+          </button>
+        </div>
+
+        <div class="card table-card">
+          <div class="section-header">
+            <h3>
+              <i class="fa-solid fa-warehouse"></i>
+              Equipamentos cadastrados
+            </h3>
+            <p>Lista atual dos equipamentos automotivos registrados no LumiMaint.</p>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Equipamento</th>
+                  <th>Tipo</th>
+                  <th>Patrimônio</th>
+                  <th>Localização</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="listaEquipamentos">
+                <tr>
+                  <td colspan="6" style="text-align:center; padding:24px;">
+                    Carregando equipamentos...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const usuarioLogado = localStorage.getItem('usuarioLogado');
+    if (usuarioLogado !== 'true') {
+      window.location.href = 'login.html';
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
